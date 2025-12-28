@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { RiDeleteBin7Fill } from "react-icons/ri";
 import {PostList} from "../store/post-list-store";
-import "../app.css"
+import "../Routes/app.css";
 
 const Post = ({ post }) => {
 

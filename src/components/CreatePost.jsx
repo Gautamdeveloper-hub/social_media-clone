@@ -1,10 +1,16 @@
 import React, { useContext, useRef } from "react";
-import "../app.css";
+import "../Routes/app.css";
+
+
 
 import {PostList} from "../store/post-list-store"
+import { useNavigate } from "react-router-dom";
 const CreatePost = () => {
 
   const { addPost } = useContext(PostList);
+ const navigate= useNavigate();
+ navigate("/");
+
 
   const userIdElement = useRef()
   const postTitleElement = useRef();
@@ -30,12 +36,28 @@ const CreatePost = () => {
  reactionElement.current.value=""
  tagsElement.current.value=""
 
-  addPost(userId, postTitle, postBody, reactions, tags);
-  }
+ 
+ fetch("https://dummyjson.com/posts/add", {
+   method: "POST",
+   headers: { "Content-Type": "application/json" },
+   body: JSON.stringify({
+     
+     userId: userId,
+     title: postTitle,
+     body: postBody,
+     reaction: reactions,
+     tags: tags,
+     
+    }),
+  })
+  .then((res) => res.json())
+  .then(post => addPost(post));
+  addPost(post);
+}
 
 
-  return (
-    <>
+return (
+  <>
       <form className="createPost"   onSubmit={handleSubmit}>
         <div className="mb-3">
           <label htmlFor="userId" className="form-label">
@@ -47,7 +69,7 @@ const CreatePost = () => {
             className="form-control"
             id="userId"
             placeholder="Enter User id"
-          />
+            />
 
           <label htmlFor="title" className="form-label">
             Post title
@@ -58,7 +80,7 @@ const CreatePost = () => {
             className="form-control"
             id="postTitle"
             placeholder="How are you feeling today.."
-          />
+            />
 
           <label htmlFor="body" className="form-label">
             Post content
@@ -70,7 +92,7 @@ const CreatePost = () => {
             className="form-control"
             id="postBody"
             placeholder="Tell about more.."
-          />
+            />
 
           <label htmlFor="reactions" className="form-label">
             Number of recations
@@ -81,7 +103,7 @@ const CreatePost = () => {
             ref={reactionElement}
             id="reactions"
             placeholder="How many people reaction.."
-          />
+            />
 
           <label htmlFor="reactions" className="form-label">
             Enter your hashtags
@@ -92,7 +114,7 @@ const CreatePost = () => {
             className="form-control"
             id="tags"
             placeholder="please your tags using space"
-          />
+            />
 
 
         </div>
@@ -104,5 +126,6 @@ const CreatePost = () => {
     </>
   );
 };
+
 
 export default CreatePost;

@@ -1,10 +1,11 @@
 import React from "react";
-import "../app.css";
-const SideBar = ({ SeleteTab, setSeletedTab }) => {
+import "../Routes/app.css";
+import { Link } from "react-router-dom";
+const SideBar = () => {
   return (
     <div
       className="d-flex flex-column flex-shrink-0 p-3  bg-body-black sidebar"
-      style={{ width: "280px", background:" rgba(41, 9, 35, 1)" }}
+      style={{ width: "280px", background:" rgba(0, 0, 0, 1)" }}
     >
       {" "}
       <a
@@ -25,12 +26,11 @@ const SideBar = ({ SeleteTab, setSeletedTab }) => {
       <hr />{" "}
       <ul className="nav nav-pills flex-column mb-auto">
         {" "}
-        <li className="nav-item" onClick={()=>{setSeletedTab("Home")}}>
+        <li className="nav-item" >
           {" "}
-          <a
-            href="#"
-            className={`nav-link text-white
-             ${SeleteTab === "Home" && "active"} `}
+          <Link
+            to="/"
+            className="nav-link text-white"
             aria-current="page"
           >
             {" "}
@@ -43,14 +43,13 @@ const SideBar = ({ SeleteTab, setSeletedTab }) => {
               <use xlinkHref="#home"> </use>
             </svg>
             Home
-          </a>{" "}
+          </Link>{" "}
         </li>{" "}
-        <li onClick={()=>{setSeletedTab("Create Post") }}>
+        <li>
           {" "}
-          <a
-            href="#"
-            className={`nav-link link-body-emphasis text-white  ${
-              SeleteTab === "Create Post" &&"active" }`}
+          <Link
+          to="/create-post"
+            className="nav-link text-white"
           >
             {" "}
             <svg
@@ -62,7 +61,7 @@ const SideBar = ({ SeleteTab, setSeletedTab }) => {
               <use xlinkHref="#speedometer2"></use>
             </svg>
             Create Post
-          </a>{" "}
+          </Link>{" "}
         </li>{" "}
       </ul>{" "}
     </div>
